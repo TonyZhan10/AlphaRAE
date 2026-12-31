@@ -9,74 +9,6 @@
     "sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035"
   },
   "models": {
-    "k23-imagenet-1024": {
-      "k": 23,
-      "pretraining": "imagenet",
-      "resolution": 1024,
-      "step": 14580,
-      "latent_channels": 1024,
-      "lora_rank": [
-        128,
-        64
-      ],
-      "scale": 4,
-      "parameters": 842598318,
-      "learned_parameters": 119374894,
-      "source_sha256": "5d2ba26392dbd297f1f87ad8ae2c2550194f169903080ba07c1fd986574d335f",
-      "adapter": {
-        "file": "v2/k23-imagenet-1024.safetensors",
-        "sha256": "ecdc51f277a97d4b8db6a85235f04a54d349c2c581418a845f6ae11e581412cd",
-        "bytes": 477595312
-      },
-      "decoder": {
-        "repo": "nyu-visionx/RAEv2-models",
-        "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
-        "file": "stage1/imagenet/dinov3l-k23/decoder.pt",
-        "bytes": 1662766063,
-        "sha256": "0b6d2c006a672fb995af7ca3c380e587435bee458584ba27d4846a1474c51273"
-      },
-      "statistics": {
-        "repo": "nyu-visionx/RAEv2-models",
-        "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
-        "file": "stage1/imagenet/dinov3l-k23/stats.pt",
-        "bytes": 2098901,
-        "sha256": "3943cb2a495ea606f50762a40ec8e8b4f93f38358c1afc594f8ac9e2edff196f"
-      }
-    },
-    "k23-general-1024": {
-      "k": 23,
-      "pretraining": "general",
-      "resolution": 1024,
-      "step": 14580,
-      "latent_channels": 1024,
-      "lora_rank": [
-        128,
-        64
-      ],
-      "scale": 4,
-      "parameters": 842598318,
-      "learned_parameters": 119374894,
-      "source_sha256": "89c2474a8ac3df22d5ce8b664165d6c3cf37fde681b85a745ea9b3dd545c4f27",
-      "adapter": {
-        "file": "v2/k23-general-1024.safetensors",
-        "sha256": "b4d39ea8b0a730fe895f86bf11fb40c82fdaca417c1ac5d78650b8f61ff10f9a",
-        "bytes": 477595312
-      },
-      "decoder": {
-        "repo": "nyu-visionx/RAEv2-models",
-        "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
-        "file": "stage1/general/dinov3l-k23/decoder.pt",
-        "bytes": 1662766063,
-        "sha256": "b32945d33bea34b49f005a2ddf404f46e30d03b0c4bff009bf7a156754c5813c"
-      },
-      "statistics": {
-        "repo": "nyu-visionx/RAEv2-models",
-        "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
-        "file": "stage1/general/dinov3l-k23/stats.pt",
-        "bytes": 2098901,
-        "sha256": "cfa1f78e486ef9c0b7172b4cadf1cab936237575667c8e808888990f684861d9"
-      }
-    },
     "k23-imagenet-256": {
       "k": 23,
       "pretraining": "imagenet",
@@ -214,5 +146,5 @@
       }
     }
   },
-  "revision": "92dd8e8f7482075ce02d4857bb44920f46656603"
+  "revision": "90bed44c478ec1b1e28e103aead48e0ba795c5eb"
 }

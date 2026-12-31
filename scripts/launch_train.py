@@ -1,4 +1,4 @@
-"""Launch single-node K7/K23 codec training without editing configuration files."""
+"""Launch single-node V1 K7 codec training without editing configuration files."""
 
 import argparse
 from pathlib import Path
@@ -15,7 +15,7 @@ from scripts.download_training_weights import INITIALIZERS, COMMON_MODELS
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--codec', choices=['k7', 'k23'], default='k7')
+    parser.add_argument('--codec', choices=['k7'], default='k7')
     parser.add_argument('--manifest', type=Path, default=ROOT / 'data/rgba_manifest.jsonl')
     parser.add_argument('--rgb-replay-manifest', type=Path, default=ROOT / 'data/rgb_replay.jsonl')
     parser.add_argument('--weights-dir', type=Path, default=ROOT / 'weights')

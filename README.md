@@ -4,7 +4,7 @@
 
 AlphaRAE generates transparent layers from English prompts and reconstructs existing RGB and RGBA images. Each output is a PNG with foreground color and a separate opacity channel, ready to place on a new background.
 
-[Reconstruction weights](https://huggingface.co/TonyZhan/AlphaRAE-Reconstruction) · [Text-to-RGBA weights](https://huggingface.co/TonyZhan/AlphaRAE-Text-to-RGBA) · [Training recipe](docs/training.md) · [Results](docs/results) · [V1 code and models](docs/v1.md)
+[Reconstruction weights](https://huggingface.co/TonyZhan/AlphaRAE-Reconstruction) · [Text-to-RGBA weights](https://huggingface.co/TonyZhan/AlphaRAE-Text-to-RGBA) · [Training recipe](docs/training.md) · [Results](docs/results) · [V1 K7 reconstruction](docs/v1.md)
 
 | Flame | Predicted opacity | Jellyfish | Predicted opacity |
 |:---:|:---:|:---:|:---:|
@@ -18,8 +18,6 @@ These are direct RGBA outputs and their alpha channels. White in the opacity map
 | --- | --- | --- |
 | English text | Generate a 256 × 256 RGBA image | K7 General with the Step 5,888 DoRA adapter |
 | RGB or RGBA image | Reconstruct at 256 × 256 | K23 General 256 |
-| RGB or RGBA image | Reconstruct at 1024 × 1024 | K23 General 1024 |
-| ImageNet class ID | Generate a 256 × 256 RGBA image | [V1 class-conditioned generator](docs/v1.md#imagenet-class-conditioned-rgba-generation) |
 
 ## Quick start
 
@@ -60,7 +58,7 @@ Replace the input with an RGB or straight-alpha RGBA image. RGB pixels start wit
 The first run downloads the selected adapter and its matching upstream weights into `weights/v2/`. Budget about 3.36 GB for one reconstruction configuration or 14.3 GB for generation. Shared files are reused. The [codec](configs/v2/codecs.json) and [generator](configs/v2/text.json) manifests pin revisions and SHA-256 checksums.
 
 ```bash
-python -m alpharae.v2 reconstruct --model k23-general-1024 --download-only
+python -m alpharae.v2 reconstruct --model k23-general-256 --download-only
 python -m alpharae.v2 generate --download-only
 ```
 
@@ -74,12 +72,10 @@ For offline use, copy the full `weights/v2/` directory and add `--offline` to th
 | [k7-general-256](https://huggingface.co/TonyZhan/AlphaRAE-Reconstruction/blob/main/v2/k7-general-256.safetensors) | 256 | 10,800 | 30.42 | 30.29 | 35.37 |
 | [k23-imagenet-256](https://huggingface.co/TonyZhan/AlphaRAE-Reconstruction/blob/main/v2/k23-imagenet-256.safetensors) | 256 | 10,800 | 36.62 | 36.67 | 40.64 |
 | [k23-general-256](https://huggingface.co/TonyZhan/AlphaRAE-Reconstruction/blob/main/v2/k23-general-256.safetensors) | 256 | 10,800 | 37.48 | 37.58 | 41.53 |
-| [k23-imagenet-1024](https://huggingface.co/TonyZhan/AlphaRAE-Reconstruction/blob/main/v2/k23-imagenet-1024.safetensors) | 1024 | 14,580 | 40.86 | 39.88 | 43.30 |
-| [k23-general-1024](https://huggingface.co/TonyZhan/AlphaRAE-Reconstruction/blob/main/v2/k23-general-1024.safetensors) | 1024 | 14,580 | 41.19 | 40.35 | 43.91 |
 
 Scores are whole-image PSNR in dB averaged over nine JPEG composites. AIM-500 gives equal weight to each of seven categories. Alpha Test 402 and the development set Dev793 give each image equal weight. The [full results](docs/results/reconstruction.csv) include the resolution-matched AlphaVAE-FLUX baseline, LPIPS and opacity error.
 
-K23 General at 1024 × 1024 improves mean PSNR over AlphaVAE-FLUX by 2.59 dB on AIM-500 and 2.28 dB on Alpha Test 402. On [96 opaque RGB images](docs/results/rgb.csv) at 256 × 256, the K23 General model reaches 37.04 dB before compositing, compared with 31.28 dB for its original RGB decoder.
+At 256 × 256, K23 General improves mean PSNR over AlphaVAE-FLUX by 3.82 dB on AIM-500 and 3.43 dB on Alpha Test 402. On [96 opaque RGB images](docs/results/rgb.csv) at 256 × 256, the K23 General model reaches 37.04 dB before compositing, compared with 31.28 dB for its original RGB decoder.
 
 For generation, [640 English prompts](docs/results/text.csv) yield mean CLIP cosine scores of 0.3225 on black and 0.3234 on white. These scores measure the alignment of the visible composite with its prompt. The example alpha maps above show how the generated layers reveal a background.
 
@@ -89,10 +85,10 @@ For generation, [640 English prompts](docs/results/text.csv) yield mean CLIP cos
 
 **K7 and K23** select seven or 23 layers of a frozen DINOv3-L/16 encoder. Full-M learns separate layer mixtures for foreground color and opacity. It applies local convolutions and bidirectional cross-attention, then projects the two streams onto one grid of 1,024-channel tokens. A single RAEv2 decoder uses separate low-rank updates for color and alpha.
 
-**ImageNet and General** identify the RAEv2 RGB initialization. Both retain the RGB token dimensions. The FP16 grid takes 512 KiB at 256 × 256 and 8 MiB at 1024 × 1024, 16 times the corresponding AlphaVAE-FLUX latent size. See [measured runtime and memory](docs/results/timing.csv) and the [fusion ablation](docs/results/ablation.csv).
+**ImageNet and General** identify the RAEv2 RGB initialization for reconstruction. All four codecs store 16 × 16 tokens with 1,024 channels each, or 512 KiB in FP16. This is 16 times the latent size of AlphaVAE-FLUX at the same resolution. See [measured runtime and memory](docs/results/timing.csv) and the [fusion ablation](docs/results/ablation.csv).
 
 ## Earlier releases and attribution
 
-The [V1 guide](docs/v1.md) preserves the original reconstruction, training and [ImageNet generation](https://huggingface.co/TonyZhan/AlphaRAE-ImageNet) commands. The V1 checkpoints and the Full-M adapters have distinct formats.
+The [V1 guide](docs/v1.md) covers the original 256 × 256 K7 reconstruction model and its training commands. The V1 checkpoint and Full-M adapters have distinct formats.
 
 AlphaRAE builds on [RAE](https://github.com/bytetriper/RAE), [RAEv2](https://github.com/nanovisionx/RAEv2), [DINOv3](https://github.com/facebookresearch/dinov3) and [RAEv2 T2I K7](https://huggingface.co/quandao10/raev2-t2i-flux2syn2m-dinov3l-k7). See [THIRD_PARTY.md](THIRD_PARTY.md) and the upstream terms before reuse. The [MIT license](LICENSE) applies to the project code. RAEv2 and DINOv3 retain their own licenses.

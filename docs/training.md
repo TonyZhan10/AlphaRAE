@@ -6,19 +6,19 @@ The release contains [model definitions](../src/alpharae/v2/codec.py), the [Full
 
 Every pass covers 99,186 transparent layers and 24,999 opaque images. The two branches share a frozen DINOv3-L/16 encoder. K7 uses zero-based layers 11, 13, 15, 17, 19, 21 and 23. K23 uses layers 1 through 23. Both streams add the last selected block's spatial mean. Each learns its own softmax over the selected features.
 
-The frozen RAEv2 ViT-XL decoder reads the same code twice. The two reads share the base weights. All 170 linear layers receive separate RGB and opacity LoRAs of ranks 128 and 64, each scaled by 4. At 1024 × 1024, bicubic interpolation expands the patch positions while preserving the class token. Bilinear interpolation expands the RGB means and variances separately.
+The frozen RAEv2 ViT-XL decoder reads the same code twice. The two reads share the base weights. All 170 linear layers receive separate RGB and opacity LoRAs of ranks 128 and 64, each scaled by 4.
 
-| Setting | 256 × 256 | 1024 × 1024 |
-| --- | ---: | ---: |
-| Global examples per update | 574 or 575 | 255 or 256 |
-| Updates per pass | 216 | 486 |
-| Released EMA step | 10,800 | 14,580 |
-| Peak learning rate for fusion | 0.0001 | 0.00005 |
-| Peak learning rate for layer mixtures | 0.001 | 0.001 |
-| Peak learning rate for decoder adapters | 0.0002 | 0.00005 |
-| Cosine schedule minimum step | 8,640 | 19,440 |
+| Setting | 256 × 256 |
+| --- | ---: |
+| Global examples per update | 574 or 575 |
+| Updates per pass | 216 |
+| Released EMA step | 10,800 |
+| Peak learning rate for fusion | 0.0001 |
+| Peak learning rate for layer mixtures | 0.001 |
+| Peak learning rate for decoder adapters | 0.0002 |
+| Cosine schedule minimum step | 8,640 |
 
-All six models use AdamW, weight decay 0.01, 100 warmup steps, EMA decay 0.99 and seed 982. The final learning rate is one tenth of the peak. At 256 it stays at the floor after Step 8,640. The 1024 checkpoints were taken before the end of their schedule. At 1024 we clip the gradient norms of fusion, layer mixing and each decoder adapter to 4, 0.1 and 1 before synchronization. The global limit is 1.
+The four models use AdamW, weight decay 0.01, 100 warmup steps, EMA decay 0.99 and seed 982. After Step 8,640, the learning rate stays at one tenth of its peak through Step 10,800.
 
 ### Compute a training loss
 

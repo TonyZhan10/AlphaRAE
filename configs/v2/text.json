@@ -36,7 +36,7 @@
     "sha256": "ba3bee8b76ed562cd41176303706f41a597e583f4bcebf24dad9d805a5b15fc4",
     "bytes": 112734976
   },
-  "revision": "c91cffcc8973a88894f98141cea967c9854a517f",
+  "revision": "1619b2f950fcdf47074365613855617c9a93ae53",
   "tokenizer_files": [
     {
       "file": "config.json",

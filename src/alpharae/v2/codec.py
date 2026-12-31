@@ -111,8 +111,6 @@ class FullM(nn.Module):
 
         def tokens(grid):
             grid = grid.detach().float()[None]
-            if self.side != 16:
-                grid = F.interpolate(grid, (self.side, self.side), mode="bilinear", align_corners=False)
             return grid.flatten(2).transpose(1, 2).contiguous()
 
         self.register_buffer("mu", tokens(stats["mean"]))
@@ -162,12 +160,6 @@ class Reader(nn.Module):
         config = ROOT / "third_party/RAEv2/configs/decoder/ViTXL"
         self.vit = _load_decoder(str(config), WIDTH, 16, self.tokens)
         state = load_pt(path)
-        if self.tokens != 256:
-            pos = state["decoder_pos_embed"]
-            grid = pos[:, 1:].transpose(1, 2).reshape(1, 1152, 16, 16)
-            grid = F.interpolate(grid.float(), (64, 64), mode="bicubic", align_corners=False)
-            patches = grid.flatten(2).transpose(1, 2).to(pos.dtype)
-            state["decoder_pos_embed"] = torch.cat([pos[:, :1], patches], dim=1)
         self.vit.load_state_dict(state, strict=True)
         for block in self.vit.decoder_layers:
             block.attention.attention = SDPAAttention(block.attention.attention)

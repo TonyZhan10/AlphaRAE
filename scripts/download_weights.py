@@ -1,4 +1,4 @@
-"""Download the public AlphaRAE reconstruction models into weights/."""
+"""Download the original AlphaRAE K7 reconstruction model into weights/."""
 
 import argparse
 from pathlib import Path
@@ -13,12 +13,11 @@ NOTICES = ['LICENSE.md', 'LICENSE.RAEv2.txt', 'LICENSE.DINOv3.md',
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--codec', choices=['all', 'k7', 'k23'], default='all')
+    parser.add_argument('--codec', choices=['all', 'k7'], default='all')
     parser.add_argument('--weights-dir', type=Path, default=ROOT / 'weights')
     args = parser.parse_args()
     args.weights_dir.mkdir(parents=True, exist_ok=True)
-    codecs = ['k7', 'k23'] if args.codec == 'all' else [args.codec]
-    files = [f'codec_{kind}.pt' for kind in codecs] + NOTICES
+    files = ['codec_k7.pt'] + NOTICES
     for filename in files:
         destination = args.weights_dir / filename
         # Replace only a local link; its original checkpoint remains untouched.

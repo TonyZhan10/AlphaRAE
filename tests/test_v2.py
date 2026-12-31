@@ -17,9 +17,12 @@ from alpharae.v2.codec import LayerMix, DualLinear
 class FullMTests(unittest.TestCase):
     def test_releases(self):
         models = CODECS["models"]
-        self.assertEqual(len(models), 6)
+        self.assertEqual(set(models), {
+            f"k{k}-{init}-256" for k in (7, 23) for init in ("imagenet", "general")
+        })
         for item in models.values():
-            self.assertEqual(item["step"], {256: 10800, 1024: 14580}[item["resolution"]])
+            self.assertEqual(item["resolution"], 256)
+            self.assertEqual(item["step"], 10800)
             self.assertEqual(item["latent_channels"], 1024)
             self.assertEqual(item["lora_rank"], [128, 64])
         self.assertEqual(TEXT["step"], 5888)

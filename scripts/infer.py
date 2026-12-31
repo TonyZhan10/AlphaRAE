@@ -1,4 +1,4 @@
-"""Reconstruct straight-alpha RGBA images with the released K7/K23 codecs."""
+"""Reconstruct straight-alpha RGBA images with the released V1 K7 codec."""
 
 import argparse
 from pathlib import Path
@@ -15,7 +15,7 @@ from alpharae.visualization import save_views
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mode', choices=['reconstruct'], default='reconstruct')
-    parser.add_argument('--codec', choices=['k7', 'k23'], default='k7')
+    parser.add_argument('--codec', choices=['k7'], default='k7')
     parser.add_argument('--weights-dir', type=Path, default=ROOT / 'weights')
     parser.add_argument('--input', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)

@@ -1,4 +1,4 @@
-"""Train the K7/K23 RGBA codec using the original distributed training loop."""
+"""Train the V1 K7 RGBA codec using the original distributed training loop."""
 
 import argparse
 from pathlib import Path
