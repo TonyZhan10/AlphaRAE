@@ -1,4 +1,8 @@
-# Reconstruction weights
+# AlphaRAE model files
+
+The Full-M CLI stores all required files under `weights/v2/<owner>/<repository>/`. Run `python -m alpharae.v2 reconstruct --download-only` for K23 General at 256 or `python -m alpharae.v2 generate --download-only` for K7 text-to-RGBA. The pinned [codec](../configs/v2/codecs.json) and [text](../configs/v2/text.json) manifests include checksums. Use `--weights-dir` to select a different root.
+
+## V1 reconstruction weights
 
 Download the complete reconstruction codecs from [TonyZhan/AlphaRAE-Reconstruction](https://huggingface.co/TonyZhan/AlphaRAE-Reconstruction):
 

@@ -1,0 +1,218 @@
+{
+  "format": "alpharae-full-m-1",
+  "repo": "TonyZhan/AlphaRAE-Reconstruction",
+  "encoder": {
+    "repo": "nyu-visionx/RAEv2-models",
+    "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
+    "file": "encoders/dinov3/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth",
+    "bytes": 1213050671,
+    "sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035"
+  },
+  "models": {
+    "k23-imagenet-1024": {
+      "k": 23,
+      "pretraining": "imagenet",
+      "resolution": 1024,
+      "step": 14580,
+      "latent_channels": 1024,
+      "lora_rank": [
+        128,
+        64
+      ],
+      "scale": 4,
+      "parameters": 842598318,
+      "learned_parameters": 119374894,
+      "source_sha256": "5d2ba26392dbd297f1f87ad8ae2c2550194f169903080ba07c1fd986574d335f",
+      "adapter": {
+        "file": "v2/k23-imagenet-1024.safetensors",
+        "sha256": "ecdc51f277a97d4b8db6a85235f04a54d349c2c581418a845f6ae11e581412cd",
+        "bytes": 477595312
+      },
+      "decoder": {
+        "repo": "nyu-visionx/RAEv2-models",
+        "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
+        "file": "stage1/imagenet/dinov3l-k23/decoder.pt",
+        "bytes": 1662766063,
+        "sha256": "0b6d2c006a672fb995af7ca3c380e587435bee458584ba27d4846a1474c51273"
+      },
+      "statistics": {
+        "repo": "nyu-visionx/RAEv2-models",
+        "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
+        "file": "stage1/imagenet/dinov3l-k23/stats.pt",
+        "bytes": 2098901,
+        "sha256": "3943cb2a495ea606f50762a40ec8e8b4f93f38358c1afc594f8ac9e2edff196f"
+      }
+    },
+    "k23-general-1024": {
+      "k": 23,
+      "pretraining": "general",
+      "resolution": 1024,
+      "step": 14580,
+      "latent_channels": 1024,
+      "lora_rank": [
+        128,
+        64
+      ],
+      "scale": 4,
+      "parameters": 842598318,
+      "learned_parameters": 119374894,
+      "source_sha256": "89c2474a8ac3df22d5ce8b664165d6c3cf37fde681b85a745ea9b3dd545c4f27",
+      "adapter": {
+        "file": "v2/k23-general-1024.safetensors",
+        "sha256": "b4d39ea8b0a730fe895f86bf11fb40c82fdaca417c1ac5d78650b8f61ff10f9a",
+        "bytes": 477595312
+      },
+      "decoder": {
+        "repo": "nyu-visionx/RAEv2-models",
+        "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
+        "file": "stage1/general/dinov3l-k23/decoder.pt",
+        "bytes": 1662766063,
+        "sha256": "b32945d33bea34b49f005a2ddf404f46e30d03b0c4bff009bf7a156754c5813c"
+      },
+      "statistics": {
+        "repo": "nyu-visionx/RAEv2-models",
+        "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
+        "file": "stage1/general/dinov3l-k23/stats.pt",
+        "bytes": 2098901,
+        "sha256": "cfa1f78e486ef9c0b7172b4cadf1cab936237575667c8e808888990f684861d9"
+      }
+    },
+    "k23-imagenet-256": {
+      "k": 23,
+      "pretraining": "imagenet",
+      "resolution": 256,
+      "step": 10800,
+      "latent_channels": 1024,
+      "lora_rank": [
+        128,
+        64
+      ],
+      "scale": 4,
+      "parameters": 838174638,
+      "learned_parameters": 119374894,
+      "source_sha256": "dbdb32364e7718e11fa444187d2af52d761859fe90ce55e5a83acd793f67473e",
+      "adapter": {
+        "file": "v2/k23-imagenet-256.safetensors",
+        "sha256": "74db67937544d702f4c216b9d4388448bc2ee1db827f738a9409f9459f7a8d24",
+        "bytes": 477595312
+      },
+      "decoder": {
+        "repo": "nyu-visionx/RAEv2-models",
+        "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
+        "file": "stage1/imagenet/dinov3l-k23/decoder.pt",
+        "bytes": 1662766063,
+        "sha256": "0b6d2c006a672fb995af7ca3c380e587435bee458584ba27d4846a1474c51273"
+      },
+      "statistics": {
+        "repo": "nyu-visionx/RAEv2-models",
+        "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
+        "file": "stage1/imagenet/dinov3l-k23/stats.pt",
+        "bytes": 2098901,
+        "sha256": "3943cb2a495ea606f50762a40ec8e8b4f93f38358c1afc594f8ac9e2edff196f"
+      }
+    },
+    "k23-general-256": {
+      "k": 23,
+      "pretraining": "general",
+      "resolution": 256,
+      "step": 10800,
+      "latent_channels": 1024,
+      "lora_rank": [
+        128,
+        64
+      ],
+      "scale": 4,
+      "parameters": 838174638,
+      "learned_parameters": 119374894,
+      "source_sha256": "3020dc8c5db6a3982cca252cd21c748b0f37ba00a24b847967aeadbdd24ea033",
+      "adapter": {
+        "file": "v2/k23-general-256.safetensors",
+        "sha256": "306141fa464943d54fcc5f72c4c09b9513df2fd227b2ec4c3247f78d4d7a55e4",
+        "bytes": 477595312
+      },
+      "decoder": {
+        "repo": "nyu-visionx/RAEv2-models",
+        "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
+        "file": "stage1/general/dinov3l-k23/decoder.pt",
+        "bytes": 1662766063,
+        "sha256": "b32945d33bea34b49f005a2ddf404f46e30d03b0c4bff009bf7a156754c5813c"
+      },
+      "statistics": {
+        "repo": "nyu-visionx/RAEv2-models",
+        "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
+        "file": "stage1/general/dinov3l-k23/stats.pt",
+        "bytes": 2098901,
+        "sha256": "cfa1f78e486ef9c0b7172b4cadf1cab936237575667c8e808888990f684861d9"
+      }
+    },
+    "k7-general-256": {
+      "k": 7,
+      "pretraining": "general",
+      "resolution": 256,
+      "step": 10800,
+      "latent_channels": 1024,
+      "lora_rank": [
+        128,
+        64
+      ],
+      "scale": 4,
+      "parameters": 838174606,
+      "learned_parameters": 119374862,
+      "source_sha256": "d3d40e1198d842c69b32fefbcb51e45854e7504075d852e54f0b6fd9bb2cb99a",
+      "adapter": {
+        "file": "v2/k7-general-256.safetensors",
+        "sha256": "ddfbe17b43e7394e2f36d7dde2d6d838d0d04b7e9409bb5aebeb1e80bb34d1cf",
+        "bytes": 477595184
+      },
+      "decoder": {
+        "repo": "nyu-visionx/RAEv2-models",
+        "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
+        "file": "stage1/general/dinov3l-k7/decoder.pt",
+        "bytes": 1662766063,
+        "sha256": "5b1fde94ba581cd31e527e67d0ef23ca3b3dd2c207ddaa9c60faa2e6c7b61be0"
+      },
+      "statistics": {
+        "repo": "nyu-visionx/RAEv2-models",
+        "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
+        "file": "stage1/general/dinov3l-k7/stats.pt",
+        "bytes": 2098901,
+        "sha256": "afa68587b68223b70c348c6f6f49b4677e39af65b8d01f737d8e07e7b7b1e4ba"
+      }
+    },
+    "k7-imagenet-256": {
+      "k": 7,
+      "pretraining": "imagenet",
+      "resolution": 256,
+      "step": 10800,
+      "latent_channels": 1024,
+      "lora_rank": [
+        128,
+        64
+      ],
+      "scale": 4,
+      "parameters": 838174606,
+      "learned_parameters": 119374862,
+      "source_sha256": "15ce8b3fa66b7a71279c738e618fb6cbd8e5ef78d9db5612995090a14f34187a",
+      "adapter": {
+        "file": "v2/k7-imagenet-256.safetensors",
+        "sha256": "7fa6be694ce62c03af604767f13fb5e7dacbe43797533ccf07372da53503008d",
+        "bytes": 477595184
+      },
+      "decoder": {
+        "repo": "nyu-visionx/RAEv2-models",
+        "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
+        "file": "stage1/imagenet/dinov3l-k7/decoder.pt",
+        "bytes": 1662766063,
+        "sha256": "779871dc7e81d4c31cc5dc80824760c79b40e4a8b90e0d743d1e79c10d515d87"
+      },
+      "statistics": {
+        "repo": "nyu-visionx/RAEv2-models",
+        "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
+        "file": "stage1/imagenet/dinov3l-k7/stats.pt",
+        "bytes": 2098901,
+        "sha256": "40e57d9d38a267dc258043c081094d276382c29ebccc1bd8c38f4dd11e81ba77"
+      }
+    }
+  },
+  "revision": "92dd8e8f7482075ce02d4857bb44920f46656603"
+}
